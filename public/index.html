@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Equilibrium — Labor orchestration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="styles.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Splashscreen -->
+    <div id="splash">
+      <img id="splash-logo" src="TOD.png" alt="TOD Logo" />
+    </div>
+
+    <!-- Main App -->
+    <header style="display:none;" id="app-header">
+      <img class="logo" src="Equilibrium.png" alt="Equilibrium Logo" />
+      <h2>Automated Labor Orchestration</h2>
+      <p>User-defined locations, multi-role stations, custom training; fairness-aware rotation.</p>
+    </header>
+
+    <main style="display:none;" id="app-main">
+      <section id="tabs">
+        <button data-tab="setup" class="tab active">Setup</button>
+        <button data-tab="ops" class="tab">Operations</button>
+        <button data-tab="employees" class="tab">Employees</button>
+      </section>
+
+      <!-- Setup Wizard -->
+      <section id="setup" class="panel active">
+        <h2>Setup wizard</h2>
+        <div class="help">Add locations, define multi-role stations, set critical roles and labor share needs.</div>
+
+        <!-- Stations flex/grid -->
+        <div id="location-setup-list"></div>
+
+        <div class="row">
+          <input id="new-location-name" type="text" placeholder="Location name (e.g., Outbound, Sort, RPND)" />
+          <button id="add-location">Add location</button>
+        </div>
+
+        <div class="setup-grid">
+          <div class="setup-block">
+            <h3>Employees seed (optional)</h3>
+            <div id="employee-seed-form"></div>
+            <button id="add-seed-employee">Add employee</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="save-setup">Save setup</button>
+        </div>
+      </section>
+
+      <!-- Summary Printout -->
+      <section id="summary" class="panel">
+        <h2>System Setup Complete</h2>
+        <pre id="summary-data">
+          <!-- Populated dynamically -->
+        </pre>
+        <div class="row">
+          <button id="go-to-ops">Go to Operations</button>
+          <button id="go-to-employees">Go to Employees</button>
+        </div>
+      </section>
+
+      <!-- Operations -->
+      <section id="ops" class="panel">
+        <h2>Operations</h2>
+        <div class="help">Toggle active locations, override labor share needs, and assign.</div>
+
+        <!-- Stations flex/grid -->
+        <div id="ops-location-list"></div>
+        <div id="ops-location-overrides"></div>
+
+        <div class="ops-grid">
+          <div class="ops-block">
+            <h3>Actions</h3>
+            <button id="assign-stations">Assign stations</button>
+          </div>
+        </div>
+
+        <h3>Assigned — department stations</h3>
+        <div id="assigned-dept"></div>
+
+        <h3>Assigned — critical stations</h3>
+        <div id="assigned-critical"></div>
+      </section>
+
+      <!-- Employees -->
+      <section id="employees" class="panel">
+        <h2>Employees</h2>
+        <div class="row">
+          <button id="add-employee">Add employee</button>
+        </div>
+        <div id="employees-mgmt-table"></div>
+        <div id="employee-editor"></div>
+      </section>
+    </main>
+
+    <footer style="display:none;" id="app-footer">
+      <small>Equilibrium — user-defined labor orchestration</small>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>
